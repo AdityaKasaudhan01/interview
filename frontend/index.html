@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Coach & Evaluator</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        if (!localStorage.getItem("token")) {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+<div class="top-bar">
+    <div class="top-bar-brand">
+        <span class="icon">🤖</span>
+        <h2>AI Interview Coach</h2>
+    </div>
+    <button type="button" onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- LEFT PANEL: Configuration and Answer Submission -->
+    <div class="left">
+        <div class="glass-section">
+            <h3 class="section-title"><span class="icon">🪄</span> Configure AI Question</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="role">Target Role</label>
+                    <select id="role">
+                        <option value="Software Engineer" selected>Software Engineer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="QA Engineer">QA Engineer</option>
+                        <option value="Product Manager">Product Manager</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="track">Interview Track</label>
+                    <select id="track">
+                        <option value="Coding" selected>Coding / Algorithms</option>
+                        <option value="System Design">System Design</option>
+                        <option value="Theoretical">Theoretical Concepts</option>
+                        <option value="Behavioral">Behavioral / Leadership</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty Level</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="techStack">Technologies / Keywords</label>
+                    <input type="text" id="techStack" placeholder="e.g. Java, Spring Boot, React">
+                </div>
+            </div>
+            <button onclick="generateQuestion()" id="generateBtn" class="primary-btn">
+                <span>Generate AI Question</span>
+            </button>
+        </div>
+
+        <div class="glass-section main-workspace">
+            <h3 class="section-title"><span class="icon">✍️</span> Your Response</h3>
+            
+            <div class="form-group">
+                <label for="question">Active Interview Question</label>
+                <textarea id="question" placeholder="Click 'Generate AI Question' above, or type your own question here..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="answer">Your Detailed Answer</label>
+                <textarea id="answer" class="answer-box" placeholder="Write your technical answer or explanation here. Be detailed for a higher score!"></textarea>
+            </div>
+
+            <button onclick="evaluateAnswer()" id="evaluateBtn" class="success-btn">
+                <span>Evaluate Answer 🚀</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL: Live Feedback and Results -->
+    <div class="right">
+        <div class="glass-section results-container">
+            <h3 class="section-title"><span class="icon">📊</span> Analysis & Feedback</h3>
+
+            <div id="result">
+                <div class="empty-state">
+                    <span class="empty-icon">⏳</span>
+                    <p>Configure a question, write your answer, and click **Evaluate** to see your score, deep insights, strengths, weaknesses, and a suggested expert model answer!</p>
+                </div>
+            </div>
+
+            <button type="button" id="downloadBtn" onclick="downloadReport()" class="download-hidden download-btn">
+                <span>📄 Download PDF Report</span>
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
