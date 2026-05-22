@@ -12,18 +12,18 @@ public class InterviewResult {
     @Column(nullable = false)
     private String username;
 
-    @Column(length = 3000)
+    @Column(length = 10000)
     private String question;
 
-    @Column(length = 3000)
+    @Column(length = 10000)
     private String answer;
 
-    @Column(length = 3000)
+    @Column(length = 10000)
     private String feedback;
 
     private int score;
 
-    @Column(length = 2000)
+    @Column(length = 5000)
     private String strengths;
 
     @Column(length = 2000)
