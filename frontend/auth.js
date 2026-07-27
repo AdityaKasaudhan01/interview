@@ -19,12 +19,25 @@ async function login() {
             alert("Login successful 🚀");
             window.location.href = "index.html";
         } else {
-            alert("Invalid credentials ❌");
+            // Try to get more detailed error message
+            let errMsg = "Invalid credentials ❌";
+            try {
+                const errData = JSON.parse(data);
+                if (errData && errData.message) {
+                    errMsg = errData.message;
+                }
+            } catch (e) {
+                // If not JSON, use the raw response
+                if (data.trim()) {
+                    errMsg = data;
+                }
+            }
+            alert(errMsg);
         }
 
     } catch (err) {
         console.error(err);
-        alert("Server error");
+        alert("Server error: " + err.message);
     }
 }
 
