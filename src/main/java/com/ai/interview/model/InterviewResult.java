@@ -12,24 +12,24 @@ public class InterviewResult {
     @Column(nullable = false)
     private String username;
 
-    @Column(length = 10000)
+    @Column(columnDefinition = "LONGTEXT")
     private String question;
 
-    @Column(length = 10000)
+    @Column(columnDefinition = "LONGTEXT")
     private String answer;
 
-    @Column(length = 10000)
+    @Column(columnDefinition = "LONGTEXT")
     private String feedback;
 
     private int score;
 
-    @Column(length = 5000)
+    @Column(columnDefinition = "LONGTEXT")
     private String strengths;
 
-    @Column(length = 2000)
+    @Column(columnDefinition = "LONGTEXT")
     private String weaknesses;
 
-    @Column(length = 4000)
+    @Column(columnDefinition = "LONGTEXT")
     private String suggestedAnswer;
 
     // 🔹 GETTERS & SETTERS
